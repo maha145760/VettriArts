@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order - Vettri Arts</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Vettri Arts</div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="order-section">
+
+    <div class="order-box">
+        <h2>Place Your Order</h2>
+
+        <form action="success.html">
+
+            <input type="text" placeholder="Full Name" required>
+
+            <input type="tel" placeholder="Phone Number" required>
+
+            <input type="email" placeholder="Email" required>
+
+            <select required>
+                <option value="">Select Service</option>
+                <option>Flex Printing</option>
+                <option>Photo Frame</option>
+                <option>Wedding Invitation</option>
+                <option>Visiting Cards</option>
+                <option>Sticker Printing</option>
+                <option>LED Board</option>
+            </select>
+
+            <textarea placeholder="Order Details" rows="5" required></textarea>
+
+            <button type="submit" class="order-btn">Confime Order</button>
+            <p id="successMessage">
+                order placed successfully!
+                
+            </p>
+
+        </form>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Vettri Arts. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
