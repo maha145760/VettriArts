@@ -24,6 +24,7 @@
 <section class="order-section">
 
     <div class="order-box">
+
         <h2>Place Your Order</h2>
 
         <form action="success.html">
@@ -34,23 +35,35 @@
 
             <input type="email" placeholder="Email" required>
 
-            <select required>
-                <option value="">Select Service</option>
-                <option>Flex Printing</option>
-                <option>Photo Frame</option>
-                <option>Wedding Invitation</option>
-                <option>Visiting Cards</option>
-                <option>Sticker Printing</option>
-                <option>LED Board</option>
+            <label>Select Product</label>
+
+            <select id="product" onchange="changeSizes()" required>
+                <option value="">Select Product</option>
+                <option value="flex">Flex Printing</option>
+                <option value="photo">Photo Frame</option>
+                <option value="wedding">Wedding Invitation</option>
+                <option value="visiting">Visiting Cards</option>
+                <option value="sticker">Sticker Printing</option>
+                <option value="led">LED Board</option>
             </select>
+
+            <br><br>
+
+            <label>Select Size</label>
+
+            <select id="size" onchange="updatePrice()" required>
+                <option value="">Select Size</option>
+            </select>
+
+            <br><br>
+
+            <h3>Total Price: <span id="price">₹0</span></h3>
 
             <textarea placeholder="Order Details" rows="5" required></textarea>
 
-            <button type="submit" class="order-btn">Confime Order</button>
-            <p id="successMessage">
-                order placed successfully!
-                
-            </p>
+            <button type="submit" class="order-btn">
+                Confirm Order
+            </button>
 
         </form>
 
@@ -61,6 +74,67 @@
 <footer>
     <p>© 2026 Vettri Arts. All Rights Reserved.</p>
 </footer>
+
+<script>
+
+function changeSizes() {
+
+    let product = document.getElementById("product").value;
+    let size = document.getElementById("size");
+
+    size.innerHTML = "";
+
+    if(product === "flex") {
+
+        size.innerHTML = `
+        <option value="1500">2 x 3 ft - ₹1500</option>
+        <option value="3000">4 x 6 ft - ₹3000</option>
+        <option value="5000">6 x 8 ft - ₹5000</option>
+        `;
+
+    }
+
+    else if(product === "photo") {
+
+        size.innerHTML = `
+        <option value="300">8 x 10 inch - ₹300</option>
+        <option value="600">12 x 18 inch - ₹600</option>
+        <option value="1000">18 x 24 inch - ₹1000</option>
+        `;
+
+    }
+
+    else if(product === "wedding") {
+
+        size.innerHTML = `
+        <option value="250">50 Cards - ₹250</option>
+        <option value="450">100 Cards - ₹450</option>
+        <option value="600">200 Cards - ₹600</option>
+        `;
+
+    }
+
+    else if(product === "led") {
+
+        size.innerHTML = `
+        <option value="30000">2 x 2 ft - ₹30000</option>
+        <option value="50000">3 x 3 ft - ₹50000</option>
+        <option value="80000">4 x 4 ft - ₹80000</option>
+        `;
+
+    }
+
+    updatePrice();
+}
+
+function updatePrice() {
+
+    let price = document.getElementById("size").value;
+
+    document.getElementById("price").innerHTML = "₹" + price;
+}
+
+</script>
 
 </body>
 </html>
