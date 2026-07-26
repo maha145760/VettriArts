@@ -114,6 +114,24 @@ function changeSizes() {
 
     }
 
+     else if(product === "visiting") {
+
+        size.innerHTML = `
+        <option value="250">50 Cards - ₹250</option>
+        <option value="450">100 Cards - ₹450</option>
+        <option value="600">200 Cards - ₹600</option>
+        `;
+     }
+
+     else if(product === "sticker") {
+
+        size.innerHTML = `
+        <option value="100">50 Cards - ₹100</option>
+        <option value="150">100 Cards - ₹150</option>
+        <option value="250">200 Cards - ₹250</option>
+        `;
+     }
+
     else if(product === "led") {
 
         size.innerHTML = `
@@ -123,7 +141,7 @@ function changeSizes() {
         `;
 
     }
-
+     
     updatePrice();
 }
 
@@ -135,6 +153,6 @@ function updatePrice() {
 }
 
 </script>
-
+ 
 </body>
 </html>
